@@ -10,6 +10,6 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   if (!isAdmin()) return NextResponse.json({ error: "forbidden" }, { status: 403 });
   await connectDB();
-  const accounts = await Account.find({}, { pageAccessToken: 0 }).sort({ createdAt: -1 }).lean();
+  const accounts = await Account.find({}, { accessToken: 0 }).sort({ createdAt: -1 }).lean();
   return NextResponse.json({ accounts });
 }

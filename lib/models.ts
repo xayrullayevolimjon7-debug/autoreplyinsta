@@ -7,9 +7,9 @@ const accountSchema = new Schema(
   {
     igUserId: { type: String, required: true, unique: true, index: true },
     username: { type: String, default: "" },
-    pageId: { type: String, required: true },
     // NOTE: in production encrypt this at rest (e.g. with a KMS-backed key).
-    pageAccessToken: { type: String, required: true },
+    accessToken: { type: String, required: true },
+    tokenExpiresAt: { type: Date, default: null }, // long-lived token ~60 days
 
     // Subscription controls (managed manually from /admin)
     isActive: { type: Boolean, default: false },

@@ -34,7 +34,7 @@ export async function PATCH(req: Request, { params }: { params: { id: string } }
   }
 
   await connectDB();
-  const account = await Account.findByIdAndUpdate(params.id, { $set: set }, { new: true, projection: { pageAccessToken: 0 } });
+  const account = await Account.findByIdAndUpdate(params.id, { $set: set }, { new: true, projection: { accessToken: 0 } });
   if (!account) return NextResponse.json({ error: "not found" }, { status: 404 });
   return NextResponse.json({ account });
 }

@@ -124,10 +124,10 @@ export async function handleComment(igUserId: string, c: IncomingComment) {
 
   try {
     const reply = pick(rule.commentReplies || []);
-    if (reply) await replyToComment(c.commentId, account.pageAccessToken, reply);
+    if (reply) await replyToComment(c.commentId, account.accessToken, reply);
 
     if (rule.sendPrivateReply && rule.dmMessage) {
-      await privateReplyToComment(c.commentId, account.pageAccessToken, rule.dmMessage);
+      await privateReplyToComment(igUserId, c.commentId, account.accessToken, rule.dmMessage);
     }
     await finishLog(logId, "sent");
   } catch (err) {
@@ -165,7 +165,7 @@ export async function handleDirectMessage(igUserId: string, m: IncomingDM) {
   try {
     // DM rules send their dmMessage; comment rules use commentReplies (random pick)
     const reply = rule.dmMessage;
-    if (reply) await sendDirectMessage(m.senderId, account.pageAccessToken, reply);
+    if (reply) await sendDirectMessage(igUserId, m.senderId, account.accessToken, reply);
     await finishLog(logId, "sent");
   } catch (err) {
     await finishLog(logId, "failed", (err as Error).message);
